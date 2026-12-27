@@ -13,3 +13,4 @@ IMPORT_TEST_GROUP (SocketTimer);
 IMPORT_TEST_GROUP (DoublyLinkedList);
 IMPORT_TEST_GROUP (EncapsulationProtocol);
 IMPORT_TEST_GROUP (CipString);
+IMPORT_TEST_GROUP (CipMessageRouter);
