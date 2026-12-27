@@ -45,7 +45,7 @@ EipStatus RegisterCipClass(CipClass *cip_class);
  * @return kEipStatusOk on success. otherwise kEipStatusError
  */
 CipError CreateMessageRouterRequestStructure(const EipUint8 *data,
-                                             EipInt16 data_length,
+                                             int data_length,
                                              CipMessageRouterRequest *message_router_request);
 
 void InitializeCipMessageRouterClass(CipClass *cip_class) {
@@ -241,13 +241,22 @@ EipStatus NotifyMessageRouter(EipUint8 *data,
 }
 
 CipError CreateMessageRouterRequestStructure(const EipUint8 *data,
-                                             EipInt16 data_length,
+                                             int data_length,
                                              CipMessageRouterRequest *message_router_request)
 {
+
+  if(data_length < 2) { /* service and path size */
+    return kCipErrorNotEnoughData;
+  }
 
   message_router_request->service = *data;
   data++;
   data_length--;
+
+  /* the path has to fit into the message before it can be decoded */
+  if(1 + *data * sizeof(CipWord) > (size_t) data_length) {
+    return kCipErrorPathSizeInvalid;
+  }
 
   size_t number_of_decoded_bytes;
   const EipStatus path_result =

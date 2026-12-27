@@ -1407,6 +1407,12 @@ EipStatus DecodePaddedEPath(CipEpath *epath,
       return kEipStatusError;
     }
 
+    if( LOGICAL_SEGMENT_FORMAT_SIXTEEN_BIT == ( (*message_runner) & 0x03 ) &&
+        number_of_decoded_elements + 2U > epath->path_size ) {
+      OPENER_TRACE_ERR("16 bit segment exceeds the path size\n");
+      return kEipStatusError;
+    }
+
     number_of_decoded_elements++; /*At least one element is decoded */
     switch(*message_runner) {
       case SEGMENT_TYPE_LOGICAL_SEGMENT + LOGICAL_SEGMENT_TYPE_CLASS_ID +
